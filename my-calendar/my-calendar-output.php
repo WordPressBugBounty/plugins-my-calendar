@@ -810,7 +810,7 @@ function mc_get_event_image( $event, $data, $size = '' ) {
 		if ( _mc_is_url( $event->event_image ) ) {
 			$check = absint( get_post_meta( $event->event_post, '_mc_remote_image_check', true ) );
 			if ( ( $check && ( time() - $check ) > MONTH_IN_SECONDS ) || ! $check ) {
-				$remote = wp_remote_get( $event->event_image );
+				$remote = wp_safe_remote_get( $event->event_image );
 				if ( ! is_wp_error( $remote ) ) {
 					$header = wp_remote_retrieve_response_code( $remote );
 					// For any potentially successful header, record as found.
@@ -1037,6 +1037,7 @@ function mc_edit_panel( $html, $event, $type, $time, $date ) {
 			$edit_group = add_query_arg( 'date', $mc_id, $edit_url );
 			$del_group  = add_query_arg( 'date', $mc_id, $delete_url );
 			$mcnonce    = wp_create_nonce( 'mcnonce' );
+			$del_group  = add_query_arg( '_mcnonce', $mcnonce, $del_group );
 			$delete_url = add_query_arg( '_mcnonce', $mcnonce, $delete_url );
 
 		} else {
