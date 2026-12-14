@@ -27,8 +27,7 @@ function mc_event_post_data() {
 	} else {
 		$post = $post_data;
 	}
-	$post = map_deep( $post, 'wp_unslash' );
-	$post = map_deep( $post, 'wp_kses_post' );
+	$post = map_deep( wp_unslash( $post ), 'wp_kses_post' );
 
 	return $post;
 }
@@ -513,7 +512,7 @@ function mc_admin_save() {
 	}
 	if ( ! empty( $_POST ) ) {
 		if ( isset( $_POST['event_action'] ) && isset( $_POST['event_nonce_name'] ) && wp_verify_nonce( $_POST['event_nonce_name'], 'event_nonce' ) ) {
-			$post   = map_deep( $_POST, 'mc_kses_post' );
+			$post   = map_deep( wp_unslash( $_POST ), 'mc_kses_post' );
 			$action = ( isset( $_GET['mode'] ) ) ? sanitize_text_field( $_GET['mode'] ) : $action;
 			global $mc_output;
 
@@ -2453,7 +2452,7 @@ function mc_check_data( $action, $post, $i, $ignore_required = false ) {
 		$primary = false;
 
 		if ( isset( $post['event_category'] ) ) {
-			$cats = map_deep( $post['event_category'], 'absint' );
+			$cats = map_deep( wp_unslash( $post['event_category'] ), 'absint' );
 			if ( is_array( $cats ) ) {
 				// Set first category as primary.
 				$primary = ( is_numeric( $cats[0] ) ) ? $cats[0] : 1;
